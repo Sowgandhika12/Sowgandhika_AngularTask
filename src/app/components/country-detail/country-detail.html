@@ -1,0 +1,21 @@
+<app-loader *ngIf="loading"></app-loader>
+
+<p *ngIf="error">{{ error }}</p>
+
+<div *ngIf="!loading && country">
+  <img [src]="country.flags.png" [alt]="country.name.common + ' flag'" width="180" />
+  <h2>{{ country.name.common }}</h2>
+
+  <p>Region: {{ country.region }}</p>
+  <p>Capital: {{ getCapital(country) }}</p>
+  <p>Population: {{ country.population }}</p>
+  <p>Currency: {{ getCurrencyText(country) }}</p>
+
+  <h3>Weather in {{ getCapital(country) }}</h3>
+  <p *ngIf="weatherLoading">Loading weather...</p>
+  <p *ngIf="weatherError">{{ weatherError }}</p>
+  <ng-container *ngIf="weather">
+    <p>Temperature: {{ weather.temperature }}°C</p>
+    <p>Condition: {{ weather.condition }}</p>
+  </ng-container>
+</div>

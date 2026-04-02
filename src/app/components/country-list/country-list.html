@@ -1,0 +1,26 @@
+<input
+  type="text"
+  placeholder="Search country..."
+  [(ngModel)]="searchText"
+  (input)="filterCountries()"
+/>
+
+<app-loader *ngIf="loading"></app-loader>
+
+<p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<div
+  class="card"
+  *ngFor="let country of filteredCountries; trackBy: trackByCode"
+>
+  <img
+    [attr.src]="country.flags.png"
+    [alt]="country.name.common"
+    loading="lazy"
+  />
+
+  <h3>{{ country.name.common }}</h3>
+  <p>{{ country.region }}</p>
+
+  <a [routerLink]="['/country', country.cca3]">View Details</a>
+</div>
