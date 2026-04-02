@@ -51,19 +51,19 @@ export class CountryDetail implements OnInit, OnDestroy {
   private fetchCountry(code: string): void {
     this.resetState();
 
-    this.countryService.getCountries().subscribe({
-      next: countries => {
-        this.country = countries.find(c => c.cca3 === code);
+    this.countryService.getCountryByCode(code).subscribe({
+      next: country => {
+        this.country = country;
 
         if (!this.country) {
           this.error = 'Country not found';
           this.loading = false;
-          this.cdr.detectChanges();   // ✅ FORCE UI UPDATE
+          this.cdr.detectChanges();
           return;
         }
 
         this.loading = false;
-        this.cdr.detectChanges();     // ✅ IMPORTANT
+        this.cdr.detectChanges();
         this.fetchWeather();
       },
 
